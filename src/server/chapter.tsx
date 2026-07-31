@@ -2,7 +2,7 @@
 import { db } from "@/db";
 import { chapter, page } from "@/db/schema";
 import { ITEMS_PER_PAGE } from "@/lib/constants";
-import { and, count, desc, eq, gt, gte, ilike, lt } from "drizzle-orm";
+import { and, asc, count, desc, eq, gt, gte, ilike, lt } from "drizzle-orm";
 import { cache } from "react";
 
 export type ChapterType = typeof chapter.$inferSelect;
@@ -51,7 +51,7 @@ export const getChapterNav = async (num: number): Promise<NavChapterType> => {
   try {
     const [p, n] = await Promise.all([
       db.select({ id: chapter.id }).from(chapter).where(lt(chapter.num, num)).orderBy(desc(chapter.num)).limit(1),
-      db.select({ id: chapter.id }).from(chapter).where(gt(chapter.num, num)).orderBy(desc(chapter.num)).limit(1),
+      db.select({ id: chapter.id }).from(chapter).where(gt(chapter.num, num)).orderBy(asc(chapter.num)).limit(1),
     ]);
     return { prev: p[0]?.id ?? null, next: n[0]?.id ?? null };
   } catch (error) {
