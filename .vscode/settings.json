@@ -1,0 +1,40 @@
+{
+	"files.associations": {
+		"*.css": "tailwindcss"
+	},
+	"editor.codeActionsOnSave": {
+		"source.fixAll.prettier": "explicit",
+		"source.fixAll.eslint": "explicit"
+	},
+	"workbench.editor.customLabels.enabled": true,
+	"workbench.editor.customLabels.patterns": {
+		"**/src/routes/**/[[]*[]]/+page.svelte": "${dirname(2)} - ${dirname(1)} - ${dirname} - Page",
+		"**/src/routes/**/[[]*[]]/+page.server.ts": "${dirname(2)} - ${dirname(1)} - ${dirname} - Server",
+		"**/src/routes/**/+page.svelte": "${dirname(1)} - ${dirname} - Page",
+		"**/src/routes/**/+layout.svelte": "${dirname(1)} - ${dirname} - Layout",
+		"**/src/routes/**/+server.ts": "${dirname(1)} - ${dirname} - Server (TS)",
+		"**/src/routes/**/+page.server.ts": "${dirname(1)} - ${dirname} - Server (TS)",
+		"**/src/routes/**/+server.js": "${dirname(1)} - ${dirname} - Server (JS)",
+		"**/src/routes/**/+error.svelte": "${dirname(1)} - ${dirname} - Error"
+	},
+	"files.watcherExclude": {
+		"**/.git/objects/**": true,
+		"**/node_modules/**": true,
+		"**/build/**": true,
+		"**/.refactor/**": true
+	},
+	"search.exclude": {
+		"**/node_modules": true,
+		"**/.svelte-kit": true,
+		"**/build": true,
+		"**/.refactor/**": true
+	},
+	"editor.quickSuggestions": {
+		"other": false,
+		"comments": false,
+		"strings": true
+	},
+	"editor.codeLens": false,
+	"workbench.editor.limit.enabled": true,
+	"workbench.editor.limit.value": 9
+}
