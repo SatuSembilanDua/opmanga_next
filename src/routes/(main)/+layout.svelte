@@ -22,7 +22,10 @@
 		<div class="w-full md:w-1/4">
 			<MainAppLogo />
 			<p class="text-white">Baca Manga One Piece</p>
-			<a href={resolve('')} class="linking text-secondary hover:text-secondary-foreground">
+			<a
+				href={resolve('kimok' as '')}
+				class="linking text-secondary hover:text-secondary-foreground"
+			>
 				Komik/Manga Lainnya
 			</a>
 			<p class="text-xs text-white">

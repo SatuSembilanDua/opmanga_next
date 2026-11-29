@@ -18,12 +18,12 @@
 				class="from-brand-ink to-brand-amber my-5 h-px w-80 rounded bg-linear-to-r md:my-7"
 			></div>
 			<p class="max-w-lg text-center text-gray-400 md:text-xl">{page.error?.message}</p>
+			<a
+				href={resolve('')}
+				class="group bg-brand-amber mt-10 flex items-center gap-1 rounded-full px-7 py-2.5 font-medium text-gray-800 transition-all hover:bg-gray-200 active:scale-95"
+			>
+				Kembali ke beranda
+			</a>
 		{/if}
-		<a
-			href={resolve('')}
-			class="group bg-brand-amber mt-10 flex items-center gap-1 rounded-full px-7 py-2.5 font-medium text-gray-800 transition-all hover:bg-gray-200 active:scale-95"
-		>
-			Kembali ke beranda
-		</a>
 	</div>
 </div>
