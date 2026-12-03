@@ -24,9 +24,16 @@
 	const handleError = (e: Event) => {
 		const img = e.currentTarget as HTMLImageElement;
 
-		while (stage < 3) {
+		while (stage < 4) {
 			stage++;
-			const next = stage === 1 ? toRawGithub(data.src) : stage === 2 ? data.fallback : blankImg;
+			const next =
+				stage === 1
+					? toRawGithub(data.src)
+					: stage === 2
+						? data.fallback
+						: stage === 3
+							? toRawGithub(data.fallback!)
+							: blankImg;
 
 			if (next) {
 				img.src = next;
@@ -36,11 +43,14 @@
 	};
 </script>
 
-<img
-	src={blankImg}
-	data-src={data.src}
-	class={data.className}
-	{alt}
-	onerror={handleError}
-	use:lazyLoad
-/>
+<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+<a class="flex justify-center hover:bg-black/50" href={data.src} target="_blank">
+	<img
+		src={blankImg}
+		data-src={data.src}
+		class={data.className}
+		{alt}
+		onerror={handleError}
+		use:lazyLoad
+	/>
+</a>
